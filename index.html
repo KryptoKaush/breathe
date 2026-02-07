@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Moment of Peace</title>
+    <style>
+        :root {
+            --sunflower: #ffc300;
+            --grass-deep: #2d4c1e;
+            --grass-light: #5e8047;
+            --honey: #f59e0b;
+            --sky-warm: #bae6fd;
+            --clay-text: #78350f;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(to bottom, var(--sky-warm) 0%, #fbbf24 60%, var(--grass-light) 100%);
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+            color: var(--clay-text);
+        }
+
+        /* --- Visual Touches: Grass & Pollen --- */
+        .pollen {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.4;
+            pointer-events: none;
+            animation: drift var(--d) linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translate(100px, -100vh); opacity: 0; }
+        }
+
+        .grass-container {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 12vh;
+            display: flex; align-items: flex-end; justify-content: space-around;
+            z-index: 1; pointer-events: none;
+        }
+
+        .blade {
+            width: 3px;
+            background: var(--grass-deep);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom;
+            animation: sway-grass var(--s) ease-in-out infinite alternate;
+        }
+
+        @keyframes sway-grass {
+            from { transform: rotate(-10deg); }
+            to { transform: rotate(10deg); }
+        }
+
+        .sunflower {
+            position: absolute; bottom: 5vh;
+            animation: sway-flower 6s ease-in-out infinite alternate;
+            z-index: 2;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+            user-select: none;
+        }
+
+        @keyframes sway-flower {
+            from { transform: rotate(-5deg) translateY(0); }
+            to { transform: rotate(8deg) translateY(-5px); }
+        }
+
+        /* --- Main UI Container --- */
+        .container {
+            position: relative;
+            max-width: 650px; 
+            width: 85%;
+            background: rgba(254, 243, 199, 0.82);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(120, 53, 15, 0.2);
+            z-index: 10;
+            border: 1px solid rgba(255, 195, 0, 0.4);
+            margin: 20px 0;
+        }
+
+        h1 { font-weight: 700; font-size: 2.2rem; color: var(--clay-text); margin: 0; }
+        .subtitle { color: #854d0e; font-size: 1rem; margin: 12px 0 30px; line-height: 1.5; font-weight: 500; }
+
+        .breath-guide {
+            width: 90px; height: 90px;
+            background: var(--honey);
+            border-radius: 50%;
+            margin: 0 auto 35px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 0.8rem;
+            animation: breathe 6s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Responsive Grid */
+        .grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+        }
+        
+        .btn {
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid var(--honey);
+            padding: 15px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: var(--clay-text);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--honey);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        #message-box {
+            min-height: 100px;
+            margin-top: 30px;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            color: #451a03;
+            font-weight: 500;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .footer { margin-top: 30px; font-size: 0.75rem; color: #92400e; font-weight: 700; letter-spacing: 1px; }
+
+        /* --- Mobile Specific Tweaks --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .container { padding: 30px 20px; width: 90%; }
+            .grid { grid-template-columns: 1fr; } /* Stack buttons on small screens */
+            .sunflower { font-size: 40px !important; }
+            .sunflower.hide-mobile { display: none; } /* Hide extra flowers to clean up mobile view */
+            #message-box { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grass-container" id="grassField"></div>
+
+    <div class="sunflower" style="left: 5%; bottom: 6vh; font-size: 55px;">🌻</div>
+    <div class="sunflower hide-mobile" style="left: 15%; bottom: 3vh; font-size: 40px; animation-delay: 1s;">🌻</div>
+    <div class="sunflower" style="left: 30%; bottom: 1vh; font-size: 45px; animation-delay: 0.5s;">🌻</div>
+    <div class="sunflower hide-mobile" style="right: 35%; bottom: 1vh; font-size: 50px; animation-delay: 0.8s;">🌻</div>
+    <div class="sunflower" style="right: 20%; bottom: 3vh; font-size: 45px; animation-delay: 1.5s;">🌻</div>
+    <div class="sunflower" style="right: 5%; bottom: 6vh; font-size: 55px;">🌻</div>
+
+    <div class="container">
+        <h1>Golden Hour</h1>
+        <p class="subtitle">You have been giving so much of yourself lately. <br>Please, take a short rest here in the sun.</p>
+
+        <div class="breath-guide">BREATHE</div>
+
+        <div class="grid">
+            <button class="btn" onclick="update('I know you have mountains left to climb, and I believe in you completely. But even the sun sets for a while to find its light again. This moment is just for you.')">Quiet Support</button>
+            <button class="btn" onclick="update('The world is so proud of your ambition and your heart. But remember that even the strongest fire needs air to keep burning bright. Take this moment to refuel for everything you’re going to achieve.')">Kind Words</button>
+            <button class="btn" onclick="update('You have been carrying so much with such grace. Just for these few minutes, let the earth carry you instead. You don\'t have to do anything at all.')">Steady Heart</button>
+            <button class="btn" onclick="update('You are doing so well, even on the days it doesn\'t feel like it. I see your hard work. Take this breath because you deserve to feel peaceful.')">A Reminder</button>
+        </div>
+
+        <div id="message-box">
+            Pick a card whenever you need a gentle truth.
+        </div>
+
+        <div class="footer">YOU ARE DOING WONDERFULLY</div>
+    </div>
+
+    <script>
+        // Adjust blade count based on screen width
+        const grassField = document.getElementById('grassField');
+        const bladeCount = window.innerWidth < 600 ? 30 : 60;
+        
+        for (let i = 0; i < bladeCount; i++) {
+            const blade = document.createElement('div');
+            blade.className = 'blade';
+            blade.style.height = (Math.random() * 30 + 15) + 'px';
+            blade.style.setProperty('--s', (Math.random() * 2 + 2) + 's');
+            grassField.appendChild(blade);
+        }
+
+        // Pollen
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'pollen';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = Math.random() * 100 + 'vh';
+            const size = Math.random() * 3 + 2 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.setProperty('--d', (Math.random() * 8 + 8) + 's');
+            document.body.appendChild(p);
+        }
+
+        function update(text) {
+            const box = document.getElementById('message-box');
+            box.style.opacity = 0;
+            setTimeout(() => {
+                box.innerText = text;
+                box.style.opacity = 1;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
